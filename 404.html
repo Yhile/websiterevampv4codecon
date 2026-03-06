@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Lost in Space | yhile.com</title>
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="logo.png" type="image/png" />
+  <style>
+    /* ---- 404 page overrides ---- */
+    body { overflow: hidden; }
+
+    #space-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .lost-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      pointer-events: none;
+    }
+
+    /* glitch 404 */
+    .glitch-num {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: clamp(7rem, 22vw, 14rem);
+      font-weight: 900;
+      line-height: 1;
+      color: #fff;
+      position: relative;
+      letter-spacing: -4px;
+      user-select: none;
+    }
+    .glitch-num::before,
+    .glitch-num::after {
+      content: '404';
+      position: absolute;
+      inset: 0;
+    }
+    .glitch-num::before {
+      color: #ff3355;
+      animation: glitch-a 2.4s infinite steps(1);
+      clip-path: polygon(0 0, 100% 0, 100% 38%, 0 38%);
+    }
+    .glitch-num::after {
+      color: #4488ff;
+      animation: glitch-b 2.4s infinite steps(1);
+      clip-path: polygon(0 62%, 100% 62%, 100% 100%, 0 100%);
+    }
+
+    @keyframes glitch-a {
+      0%,100% { transform: none; opacity: 0; }
+      8%       { transform: translate(-3px, 1px) skewX(-4deg); opacity: 1; }
+      10%      { transform: translate(3px, -1px); opacity: 1; }
+      12%      { opacity: 0; }
+      58%      { transform: none; opacity: 0; }
+      60%      { transform: translate(4px, 2px); opacity: 1; }
+      62%      { opacity: 0; }
+    }
+    @keyframes glitch-b {
+      0%,100% { transform: none; opacity: 0; }
+      8%       { transform: translate(3px, -2px) skewX(3deg); opacity: 1; }
+      10%      { transform: translate(-3px, 1px); opacity: 1; }
+      12%      { opacity: 0; }
+      48%      { transform: none; opacity: 0; }
+      50%      { transform: translate(-4px, -1px); opacity: 1; }
+      52%      { opacity: 0; }
+    }
+
+    .lost-sub {
+      font-size: clamp(1rem, 3vw, 1.35rem);
+      font-weight: 700;
+      color: #fff;
+      margin: 1rem 0 0.5rem;
+      letter-spacing: 0.02em;
+    }
+    .lost-desc {
+      font-size: 0.97rem;
+      color: rgba(255,255,255,0.55);
+      max-width: 380px;
+      line-height: 1.7;
+      margin: 0 auto 2rem;
+    }
+
+    .lost-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      pointer-events: all;
+    }
+
+    .btn-glow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.7rem 1.6rem;
+      border-radius: 50px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-glow:hover { transform: translateY(-2px); }
+
+    .btn-home {
+      background: #4488ff;
+      color: #fff;
+      box-shadow: 0 0 24px rgba(68,136,255,0.45);
+    }
+    .btn-home:hover { box-shadow: 0 0 36px rgba(68,136,255,0.7); }
+
+    .btn-back {
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .btn-back:hover { background: rgba(255,255,255,0.14); }
+
+    /* floating astronaut */
+    .astronaut {
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      animation: float 5s ease-in-out infinite;
+      margin-bottom: 0.25rem;
+      display: block;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0) rotate(-4deg); }
+      50%      { transform: translateY(-18px) rotate(6deg); }
+    }
+
+    /* scan line overlay */
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(0,0,0,0.04) 3px,
+        rgba(0,0,0,0.04) 4px
+      );
+      pointer-events: none;
+    }
+
+    /* nav override for 404 */
+    #navbar { z-index: 20; pointer-events: all; }
+  </style>
+</head>
+<body>
+
+  <!-- Three.js deep-space background -->
+  <canvas id="space-canvas"></canvas>
+  <div class="scanlines"></div>
+
+  <!-- Nav -->
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo">yhile.com</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="store.html">Shop</a>
+      <a href="blog.html">Blog</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="nav-mobile" id="navMobile">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="projects.html">Projects</a>
+    <a href="store.html">Shop</a>
+    <a href="blog.html">Blog</a>
+  </div>
+
+  <!-- Content -->
+  <div class="lost-wrap">
+    <span class="astronaut">🧑‍🚀</span>
+    <div class="glitch-num">404</div>
+    <p class="lost-sub">You're lost in space.</p>
+    <p class="lost-desc">The page you're looking for drifted off into the void. Don't worry — mission control is just one click away.</p>
+    <div class="lost-btns">
+      <a href="index.html" class="btn-glow btn-home">🏠 Take me home</a>
+      <a href="javascript:history.back()" class="btn-glow btn-back">← Go back</a>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    /* ---- Navbar ---- */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 20));
+    document.getElementById('navToggle').addEventListener('click', function() {
+      this.classList.toggle('open');
+      document.getElementById('navMobile').classList.toggle('open');
+    });
+
+    /* ---- Three.js deep-space star field ---- */
+    (function () {
+      const canvas = document.getElementById('space-canvas');
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setClearColor(0x06060f);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.1, 2000);
+      camera.position.z = 600;
+
+      /* ---- Star field ---- */
+      const STARS = 2200;
+      const starPos = new Float32Array(STARS * 3);
+      const starCol = new Float32Array(STARS * 3);
+      const palette = [
+        [1, 1, 1],
+        [0.6, 0.75, 1],
+        [1, 0.55, 0.7],
+        [0.55, 1, 0.75],
+      ];
+      for (let i = 0; i < STARS; i++) {
+        starPos[i*3]   = (Math.random() - 0.5) * 1800;
+        starPos[i*3+1] = (Math.random() - 0.5) * 1800;
+        starPos[i*3+2] = (Math.random() - 0.5) * 1600;
+        const c = palette[Math.floor(Math.random() * palette.length)];
+        const b = 0.5 + Math.random() * 0.5;
+        starCol[i*3] = c[0]*b; starCol[i*3+1] = c[1]*b; starCol[i*3+2] = c[2]*b;
+      }
+      const starGeo = new THREE.BufferGeometry();
+      starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+      starGeo.setAttribute('color', new THREE.BufferAttribute(starCol, 3));
+      const starMat = new THREE.PointsMaterial({ size: 1.8, vertexColors: true, transparent: true, opacity: 0.9 });
+      scene.add(new THREE.Points(starGeo, starMat));
+
+      /* ---- Floating debris / asteroids ---- */
+      const DEBRIS = 18;
+      const debris = [];
+      for (let i = 0; i < DEBRIS; i++) {
+        const r = 4 + Math.random() * 14;
+        const geo = Math.random() > 0.5
+          ? new THREE.IcosahedronGeometry(r, 0)
+          : new THREE.DodecahedronGeometry(r, 0);
+        const mat = new THREE.MeshStandardMaterial({
+          color: new THREE.Color().setHSL(Math.random(), 0.2, 0.25),
+          roughness: 0.85, metalness: 0.3
+        });
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.position.set(
+          (Math.random() - 0.5) * 800,
+          (Math.random() - 0.5) * 600,
+          (Math.random() - 0.5) * 400 - 100
+        );
+        mesh.rotation.set(Math.random()*Math.PI, Math.random()*Math.PI, Math.random()*Math.PI);
+        mesh.userData = {
+          rx: (Math.random() - 0.5) * 0.008,
+          ry: (Math.random() - 0.5) * 0.012,
+          vx: (Math.random() - 0.5) * 0.12,
+          vy: (Math.random() - 0.5) * 0.08,
+        };
+        scene.add(mesh);
+        debris.push(mesh);
+      }
+
+      /* ---- Lighting ---- */
+      scene.add(new THREE.AmbientLight(0x334466, 0.9));
+      const sun = new THREE.PointLight(0x8899ff, 1.4, 2000);
+      sun.position.set(300, 200, 400);
+      scene.add(sun);
+      const rim = new THREE.PointLight(0xff3355, 0.6, 1200);
+      rim.position.set(-400, -200, 200);
+      scene.add(rim);
+
+      /* ---- Mouse parallax ---- */
+      let mx = 0, my = 0;
+      document.addEventListener('mousemove', e => {
+        mx = (e.clientX / window.innerWidth  - 0.5);
+        my = (e.clientY / window.innerHeight - 0.5);
+      });
+
+      /* ---- Animate ---- */
+      let t = 0;
+      function animate() {
+        requestAnimationFrame(animate);
+        t += 0.004;
+
+        /* drift debris */
+        debris.forEach(d => {
+          d.rotation.x += d.userData.rx;
+          d.rotation.y += d.userData.ry;
+          d.position.x += d.userData.vx;
+          d.position.y += d.userData.vy;
+          if (d.position.x >  500) d.position.x = -500;
+          if (d.position.x < -500) d.position.x =  500;
+          if (d.position.y >  400) d.position.y = -400;
+          if (d.position.y < -400) d.position.y =  400;
+        });
+
+        /* slow camera drift + parallax */
+        camera.position.x += (mx * 60 - camera.position.x) * 0.025;
+        camera.position.y += (-my * 40 - camera.position.y) * 0.025;
+        camera.position.z = 600 + Math.sin(t * 0.5) * 30;
+        camera.lookAt(0, 0, 0);
+
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      window.addEventListener('resize', () => {
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+      });
+    })();
+  </script>
+  <script src="chatbot.js"></script>
+
+  <!-- Cookie Consent Toast -->
+  <div id="toast" class="toast" role="dialog" aria-label="Cookie consent notice">
+    <img src="logo.png" alt="yhile.com" class="toast-img" />
+    <div class="toast-body">
+      <strong>🍪 This site uses cookies</strong>
+      <p>We use Google Analytics to understand traffic. <a href="privacy.html" style="color:var(--accent-a);text-decoration:underline;">Learn more</a></p>
+    </div>
+    <button class="toast-close" onclick="closeToast()" aria-label="Dismiss">&times;</button>
+  </div>
+  <script>
+    function closeToast() {
+      localStorage.setItem('ck_ok', '1');
+      document.getElementById('toast').classList.add('hidden');
+    }
+    if (localStorage.getItem('ck_ok')) {
+      document.getElementById('toast').classList.add('hidden');
+    } else {
+      setTimeout(function() {
+        document.getElementById('toast').classList.add('hidden');
+      }, 15000);
+    }
+  </script>
+</body>
+</html>

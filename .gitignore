@@ -1,0 +1,19 @@
+# ── Blog editor (admin only — never push to GitHub)
+blog_editor.html
+
+# ── Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# ── OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Editors
+.vscode/
+.idea/
+*.swp
+*.swo

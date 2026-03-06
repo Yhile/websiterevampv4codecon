@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — yhile.com</title>
+  <meta name="description" content="Learn about yhile.com — a creative software and robotics studio founded by Abhigyan in August 2024." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://yhile.com/about.html" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="About Us — yhile.com" />
+  <meta property="og:description" content="Learn about yhile.com — a creative software and robotics studio founded by Abhigyan in August 2024." />
+  <meta property="og:image" content="https://yhile.com/logo.png" />
+  <meta property="og:url" content="https://yhile.com/about.html" />
+  <meta property="og:type" content="website" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="About Us — yhile.com" />
+  <meta name="twitter:description" content="Learn about yhile.com — a creative software and robotics studio founded by Abhigyan in August 2024." />
+  <meta name="twitter:image" content="https://yhile.com/logo.png" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="logo.png" type="image/png" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F7JJEDJH9P"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-F7JJEDJH9P');</script>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo">yhile.com</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html" class="active">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="store.html">Shop</a>
+      <a href="blog.html">Blog</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="nav-mobile" id="navMobile">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="projects.html">Projects</a>
+    <a href="store.html">Shop</a>
+    <a href="blog.html">Blog</a>
+  </div>
+
+  <div class="page-wrap">
+
+    <!-- About Hero -->
+    <section class="about-hero section">
+      <div class="section-header">
+        <span class="section-label">Our Story</span>
+        <h1>About <span style="color:#33cc77;">yhile.com</span></h1>
+        <p>A small creative studio building software, experiments, and robotics — for the curious and the bold.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card reveal">
+          <div class="stat-number">2024</div>
+          <div class="stat-label">Founded</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-number">3+</div>
+          <div class="stat-label">Projects Shipped</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-number">1</div>
+          <div class="stat-label">Founder</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-number">∞</div>
+          <div class="stat-label">Ideas in Progress</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Content -->
+    <section class="section" style="padding-top: 0;">
+      <div class="about-content">
+
+        <div class="about-card reveal">
+          <h2>🚀 Our Mission</h2>
+          <p>Founded in <strong>August 2024</strong>, yhile.com is dedicated to creating light, useful apps, fun games, and exciting experiments for everyone. We believe in making software that helps you get things done quickly while having some fun along the way — including playful experiments that push digital boundaries.</p>
+        </div>
+
+        <div class="about-card reveal">
+          <h2>👤 The Founder</h2>
+          <p>yhile.com was created and is led by <strong>Abhigyan</strong> — a developer and maker with a passion for creative coding, automation, and hardware. From writing scripts that automate the mundane to experimenting with Arduino-powered machines, Abhigyan's philosophy is simple: build things that are useful, shareable, and a little bit fun.</p>
+        </div>
+
+        <div class="about-card reveal">
+          <h2>🧪 What We Build</h2>
+          <p>yhile.com's projects span three main domains: <strong>software tools</strong> (practical apps that solve real problems), <strong>coding experiments</strong> (creative hacks, game tools, and web experiments), and <strong>robotics</strong> (hardware projects from Arduino builds to more advanced automation systems). Every project is about learning by doing and sharing that process with the community.</p>
+        </div>
+
+        <div class="about-card reveal">
+          <h2>💬 Community First</h2>
+          <p>yhile.com posts updates, tutorials, and experiment breakdowns on <strong>YouTube</strong>. Follow along to stay up to date with new projects and developments. The community is at the heart of everything we do.</p>
+          <div class="social-links" style="margin-top:1.25rem;">
+            <a href="https://www.youtube.com/@Yhile_0" target="_blank" rel="noopener" class="social-link">
+              <img src="youtube-logo-24.png" alt="YouTube" />
+              Watch on YouTube
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-logo">yhile.com</span>
+      <div class="footer-socials">
+        <a href="https://www.youtube.com/@Yhile_0" target="_blank" rel="noopener"><img src="youtube-logo-24.png" alt="YouTube" /></a>
+      </div>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy</a>
+        <a href="projects.html">Projects</a>
+        <a href="store.html">Store</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 20));
+    document.getElementById('navToggle').addEventListener('click', function() {
+      this.classList.toggle('open');
+      document.getElementById('navMobile').classList.toggle('open');
+    });
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+  <script src="chatbot.js"></script>
+
+  <!-- Cookie Consent Banner -->
+  <div id="cookieBanner" class="cookie-banner" role="dialog" aria-label="Cookie consent notice" style="transform:translateY(110%)">
+    <div class="cookie-inner">
+      <p class="cookie-text">
+        <strong>🍪 This site uses cookies.</strong>
+        We use <strong>Google Analytics</strong> (cookie name: <em>_ga</em>) to collect anonymised data about how visitors use our site — such as pages visited and time spent. This does not identify you personally.
+        <a href="privacy.html" class="cookie-link">Privacy Policy</a>
+      </p>
+      <button class="cookie-close" id="cookieClose" aria-label="Dismiss cookie notice">×</button>
+    </div>
+  </div>
+  <script>
+    (function(){
+      var b=document.getElementById('cookieBanner');
+      if(!b)return;
+      if(localStorage.getItem('ck_ok'))b.classList.add('hidden');
+      document.getElementById('cookieClose').addEventListener('click',function(){
+        localStorage.setItem('ck_ok','1');
+        b.classList.add('hidden');
+      });
+    })();
+  </script>
+</body>
+</html>

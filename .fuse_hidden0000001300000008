@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Store — yhile.com</title>
+  <meta name="description" content="Download free apps and tools from yhile.com — no subscriptions, no signups, just download and go." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://yhile.com/store.html" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Store — yhile.com" />
+  <meta property="og:description" content="Download free apps and tools from yhile.com — no subscriptions, no signups, just download and go." />
+  <meta property="og:image" content="https://yhile.com/logo.png" />
+  <meta property="og:url" content="https://yhile.com/store.html" />
+  <meta property="og:type" content="website" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Store — yhile.com" />
+  <meta name="twitter:description" content="Download free apps and tools from yhile.com — no subscriptions, no signups, just download and go." />
+  <meta name="twitter:image" content="https://yhile.com/logo.png" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="logo.png" type="image/png" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F7JJEDJH9P"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-F7JJEDJH9P');</script>
+  <style>
+    .store-banner {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      padding: 0.6rem 1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .store-banner strong { color: #00ff96; }
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.5rem 0 1rem;
+      text-align: left;
+      width: 100%;
+    }
+    .feature-list li {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      padding: 0.3rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .feature-list li::before { content: '✓'; color: #00ff96; font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo">yhile.com</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="store.html" class="active">Shop</a>
+      <a href="blog.html">Blog</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="nav-mobile" id="navMobile">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="projects.html">Projects</a>
+    <a href="store.html">Shop</a>
+    <a href="blog.html">Blog</a>
+  </div>
+
+  <div class="page-wrap">
+
+    <!-- Store Banner -->
+    <div class="store-banner">
+      <strong>✅ Safe Downloads</strong> — All software is published directly by yhile.com. Never download from third-party sources.
+    </div>
+
+    <section class="section">
+      <div class="section-header reveal">
+        <span class="section-label">Downloads</span>
+        <h1>yhile.com Store</h1>
+        <p>Free tools and apps built by yhile.com. No subscriptions, no signups — just download and go.</p>
+      </div>
+
+      <div class="store-grid">
+
+        <!-- Yhile.AFK -->
+        <div class="store-card reveal">
+          <span class="project-badge badge-free" style="margin-bottom:0.5rem;">Free</span>
+          <h3>Yhile.AFK</h3>
+          <div class="store-price">FREE</div>
+          <ul class="feature-list">
+            <li>Simulates WS, AD &amp; Jump keys</li>
+            <li>Prevents AFK timeout in games</li>
+            <li>Lightweight — no bloat</li>
+            <li>No install required</li>
+          </ul>
+          <a href="error.html" class="btn-primary" style="width:100%;text-align:center;">Download Now</a>
+          <p style="font-size:0.75rem;margin-top:0.5rem;">Use responsibly. Check your game's ToS before use.</p>
+        </div>
+
+        <!-- Coming Soon Placeholder -->
+        <div class="store-card reveal" style="opacity:0.6;">
+          <span class="project-badge badge-soon" style="margin-bottom:0.5rem;">Coming Soon</span>
+          <h3>More Apps</h3>
+          <div class="store-price" style="font-size:1.2rem;">TBA</div>
+          <ul class="feature-list">
+            <li>Robotics companion app</li>
+            <li>More coding utilities</li>
+            <li>Community-requested tools</li>
+          </ul>
+          <span class="btn-primary" style="width:100%;text-align:center;opacity:0.45;cursor:default;display:block;">In Development</span>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-logo">yhile.com</span>
+      <div class="footer-socials">
+        <a href="https://www.youtube.com/@Yhile_0" target="_blank" rel="noopener"><img src="youtube-logo-24.png" alt="YouTube" /></a>
+      </div>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 20));
+    document.getElementById('navToggle').addEventListener('click', function() {
+      this.classList.toggle('open');
+      document.getElementById('navMobile').classList.toggle('open');
+    });
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }});
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+  <script src="chatbot.js"></script>
+
+  <!-- Cookie Consent Banner -->
+  <div id="cookieBanner" class="cookie-banner" role="dialog" aria-label="Cookie consent notice" style="transform:translateY(110%)">
+    <div class="cookie-inner">
+      <p class="cookie-text">
+        <strong>🍪 This site uses cookies.</strong>
+        We use <strong>Google Analytics</strong> (cookie name: <em>_ga</em>) to collect anonymised data about how visitors use our site — such as pages visited and time spent. This does not identify you personally.
+        <a href="privacy.html" class="cookie-link">Privacy Policy</a>
+      </p>
+      <button class="cookie-close" id="cookieClose" aria-label="Dismiss cookie notice">×</button>
+    </div>
+  </div>
+  <script>
+    (function(){
+      var b=document.getElementById('cookieBanner');
+      if(!b)return;
+      if(localStorage.getItem('ck_ok'))b.classList.add('hidden');
+      document.getElementById('cookieClose').addEventListener('click',function(){
+        localStorage.setItem('ck_ok','1');
+        b.classList.add('hidden');
+      });
+    })();
+  </script>
+</body>
+</html>

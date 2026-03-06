@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>yhile.com | Creative Software, Coding Experiments & Robotics</title>
+
+  <!-- SEO -->
+  <meta name="description" content="yhile.com creates creative software, coding experiments, and robotics projects — helping people learn, build, and explore technology." />
+  <meta name="keywords" content="yhile.com, coding, robotics, programming, software, Arduino, coding experiments, technology, projects, web apps, creative coding" />
+  <meta name="author" content="yhile.com" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://yhile.com/" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="yhile.com | Creative Software, Coding Experiments & Robotics" />
+  <meta property="og:description" content="Explore yhile.com's creative software, robotics, and coding projects — built for learning and innovation." />
+  <meta property="og:image" content="https://yhile.com/logo.png" />
+  <meta property="og:url" content="https://yhile.com/" />
+  <meta property="og:type" content="website" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="yhile.com | Creative Software, Coding Experiments & Robotics" />
+  <meta name="twitter:description" content="Explore creative software, robotics, and coding projects by yhile.com." />
+  <meta name="twitter:image" content="https://yhile.com/logo.png" />
+
+  <!-- JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "yhile.com",
+    "url": "https://yhile.com",
+    "logo": "https://yhile.com/logo.png",
+    "sameAs": ["https://www.youtube.com/@Yhile_0"],
+    "description": "yhile.com builds creative software, robotics, and coding experiments for learning and innovation."
+  }
+  </script>
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F7JJEDJH9P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-F7JJEDJH9P');
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="logo.png" type="image/png" />
+</head>
+<body>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="alert" aria-live="polite">
+    <img src="logo.png" alt="yhile.com" class="toast-img" />
+    <div class="toast-body">
+      <strong>🤖 New Update!</strong>
+      <p>Robotics are coming soon!</p>
+    </div>
+    <button class="toast-close" onclick="closeToast()" aria-label="Dismiss">×</button>
+  </div>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo">yhile.com</a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="store.html">Shop</a>
+      <a href="blog.html">Blog</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="nav-mobile" id="navMobile">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="projects.html">Projects</a>
+    <a href="store.html">Shop</a>
+    <a href="blog.html">Blog</a>
+  </div>
+
+  <!-- Marquee Banner -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>🤖 yhile.com Robotics Coming Soon &nbsp;—&nbsp;</span>
+      <span>🛠️ DiskChanger Now Available &nbsp;—&nbsp;</span>
+      <span>⚡ Yhile.AFK Free Download &nbsp;—&nbsp;</span>
+      <span>💬 Join the Community &nbsp;—&nbsp;</span>
+      <span>🤖 yhile.com Robotics Coming Soon &nbsp;—&nbsp;</span>
+      <span>🛠️ DiskChanger Now Available &nbsp;—&nbsp;</span>
+      <span>⚡ Yhile.AFK Free Download &nbsp;—&nbsp;</span>
+      <span>💬 Join the Community &nbsp;—&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <canvas id="particles-canvas" style="display:none"></canvas>
+    <div id="three-canvas-wrap" style="position:absolute;inset:0;z-index:0;overflow:hidden;"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Founded August 2024
+      </div>
+      <h1>Software &amp; <span class="grad">Coding Experiments</span></h1>
+      <p>yhile.com builds creative software, playful coding experiments, and robotics — always exploring new ideas and sharing projects with the world.</p>
+      <div class="hero-actions">
+        <a href="projects.html" class="btn-primary">Explore Our Work</a>
+        <a href="about.html" class="btn-outline">About Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section">
+    <div class="section-header reveal">
+      <span class="section-label">What We Do</span>
+      <h2>Built for builders &amp; curious minds</h2>
+      <p>From lightweight apps to hardware experiments, yhile.com creates projects that push the boundaries of what's possible.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal-left reveal-d1">
+        <div class="feature-icon">💻</div>
+        <h3>Software Development</h3>
+        <p>We create modern software tools and apps that help people build, learn, and explore technology. From utilities to full applications, we focus on useful and innovative solutions.</p>
+      </div>
+      <div class="feature-card reveal reveal-d2">
+        <div class="feature-icon">🧪</div>
+        <h3>Coding Experiments</h3>
+        <p>We love experimenting with code — whether it's Arduino projects, creative web apps, or testing out new programming techniques. These experiments often inspire our larger projects.</p>
+      </div>
+      <div class="feature-card reveal-right reveal-d3">
+        <div class="feature-icon">🤖</div>
+        <h3>Robotics</h3>
+        <p>From simple Arduino experiments to complex automation systems, our robotics projects showcase dedication to hands-on engineering and creative problem solving.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Three.js Interactive 3D Cards -->
+  <section class="section threejs-cards-section">
+    <div class="section-header reveal">
+      <span class="section-label">Interactive</span>
+      <h2>Explore what we build</h2>
+    </div>
+    <div class="threejs-cards-grid">
+
+      <div class="threejs-card reveal-scale reveal-d1" data-shape="icosahedron" data-color="#4488ff">
+        <canvas class="threejs-card-canvas"></canvas>
+        <div class="threejs-card-body">
+          <div class="threejs-card-icon">💻</div>
+          <h3>Software</h3>
+          <p>Modern tools and apps designed to help you build, learn, and explore.</p>
+          <a href="projects.html" class="btn-sm">View Projects →</a>
+        </div>
+      </div>
+
+      <div class="threejs-card reveal-scale reveal-d2" data-shape="torusknot" data-color="#ff3355">
+        <canvas class="threejs-card-canvas"></canvas>
+        <div class="threejs-card-body">
+          <div class="threejs-card-icon">🤖</div>
+          <h3>Robotics</h3>
+          <p>Arduino builds, automation systems, and hands-on engineering experiments.</p>
+          <a href="projects.html" class="btn-sm">Coming Soon →</a>
+        </div>
+      </div>
+
+      <div class="threejs-card reveal-scale reveal-d3" data-shape="sphere" data-color="#33cc77">
+        <canvas class="threejs-card-canvas"></canvas>
+        <div class="threejs-card-body">
+          <div class="threejs-card-icon">🧪</div>
+          <h3>Experiments</h3>
+          <p>Creative hacks, web experiments, and code that pushes boundaries.</p>
+          <a href="store.html" class="btn-sm">Free Downloads →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Featured Projects Preview -->
+  <section class="section" style="background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="section-header reveal">
+      <span class="section-label">Featured Projects</span>
+      <h2>See what we've built</h2>
+      <p>A selection of our latest tools, experiments, and creative software.</p>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card reveal-left reveal-d1">
+        <span class="project-badge badge-free">Free</span>
+        <h3>Yhile.AFK</h3>
+        <p>A grinder that simulates pressing WS, AD, and Jump keys automatically — keeping you from hitting AFK timeout in your favourite games.</p>
+        <a href="store.html" class="btn-sm">Get it Free →</a>
+      </div>
+      <div class="project-card reveal reveal-d2">
+        <span class="project-badge badge-live">Live</span>
+        <h3>DiskChanger</h3>
+        <p>Convert any audio file into a Minecraft Music Disk (Bedrock Edition). 100% free, no account needed. We are not affiliated with Mojang.</p>
+        <a href="https://yhile.github.io/Diskchanger/" target="_blank" rel="noopener" class="btn-sm">Try Now →</a>
+      </div>
+      <div class="project-card reveal-right reveal-d3">
+        <span class="project-badge badge-soon">Coming Soon</span>
+        <h3>Robotics</h3>
+        <p>Our experimental robotics project is under development. Expect Arduino-powered builds, automation experiments, and more.</p>
+        <span class="btn-sm" style="opacity:0.45; cursor:default;">In Development</span>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:2.5rem;" class="reveal">
+      <a href="projects.html" class="btn-outline">View All Projects</a>
+    </div>
+  </section>
+
+  <!-- Community -->
+  <section class="section community-section">
+    <div class="community-inner reveal">
+      <h2>Join Our Community</h2>
+      <p>Want to follow along or stay up to date? Subscribe on YouTube to catch everything yhile.com is building.</p>
+      <div class="social-links">
+        <a href="https://www.youtube.com/@Yhile_0" target="_blank" rel="noopener" class="social-link">
+          <img src="youtube-logo-24.png" alt="YouTube" />
+          YouTube Channel
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Disclaimer -->
+  <div class="disclaimer">
+    <p>yhile.com provides software, coding experiments, and creative projects for educational and entertainment purposes only. We do not guarantee the accuracy, reliability, completeness, or fitness for a particular purpose of any content, tools, code, or resources provided on this site. Use of any materials is entirely at your own risk, and we disclaim all liability for any damages or losses resulting from such use. Downloads or files obtained from websites other than yhile.com are done at your own risk. External links (e.g., YouTube) are provided solely for community access. By using this site, you agree to comply with all applicable laws and regulations.</p>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-logo">yhile.com</span>
+      <div class="footer-socials">
+        <a href="https://www.youtube.com/@Yhile_0" target="_blank" rel="noopener" aria-label="YouTube">
+          <img src="youtube-logo-24.png" alt="YouTube" />
+        </a>
+      </div>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy</a>
+        <a href="projects.html">Projects</a>
+        <a href="store.html">Store</a>
+        <a href="about.html">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ---- Navbar scroll effect ---- */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    /* ---- Mobile nav toggle ---- */
+    const navToggle = document.getElementById('navToggle');
+    const navMobile = document.getElementById('navMobile');
+    navToggle.addEventListener('click', () => {
+      navToggle.classList.toggle('open');
+      navMobile.classList.toggle('open');
+    });
+
+    /* ---- Toast ---- */
+    function closeToast() {
+      document.getElementById('toast').classList.add('hidden');
+    }
+    setTimeout(closeToast, 5000);
+
+    /* ---- Scroll reveal (all variants) ---- */
+    const revealEls = document.querySelectorAll(
+      '.reveal, .reveal-left, .reveal-right, .reveal-scale'
+    );
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.10 });
+    revealEls.forEach(el => observer.observe(el));
+
+  </script>
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    /* ---- Three.js Hero Background ---- */
+    (function () {
+      const wrap = document.getElementById('three-canvas-wrap');
+      const W = () => wrap.clientWidth;
+      const H = () => wrap.clientHeight;
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(W(), H());
+      renderer.setClearColor(0x000000, 0);
+      wrap.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(60, W() / H(), 0.1, 1000);
+      camera.position.z = 120;
+
+      /* ---- Particles ---- */
+      const COUNT = 900;
+      const positions = new Float32Array(COUNT * 3);
+      const colors    = new Float32Array(COUNT * 3);
+      const velocities = [];
+
+      const palette = [
+        new THREE.Color(0x4488ff),
+        new THREE.Color(0xff3355),
+        new THREE.Color(0x33cc77),
+        new THREE.Color(0xffffff),
+      ];
+
+      for (let i = 0; i < COUNT; i++) {
+        positions[i * 3]     = (Math.random() - 0.5) * 280;
+        positions[i * 3 + 1] = (Math.random() - 0.5) * 160;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * 120;
+
+        const c = palette[Math.floor(Math.random() * palette.length)];
+        const bright = 0.4 + Math.random() * 0.6;
+        colors[i * 3]     = c.r * bright;
+        colors[i * 3 + 1] = c.g * bright;
+        colors[i * 3 + 2] = c.b * bright;
+
+        velocities.push(
+          (Math.random() - 0.5) * 0.035,
+          (Math.random() - 0.5) * 0.025,
+          (Math.random() - 0.5) * 0.015
+        );
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      geo.setAttribute('color',    new THREE.BufferAttribute(colors, 3));
+
+      const mat = new THREE.PointsMaterial({
+        size: 1.6,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.85,
+        sizeAttenuation: true,
+      });
+
+      const points = new THREE.Points(geo, mat);
+      scene.add(points);
+
+      /* ---- Lines between nearby particles ---- */
+      const lineMat = new THREE.LineBasicMaterial({
+        color: 0x4488ff, transparent: true, opacity: 0.06
+      });
+      const lineGeo = new THREE.BufferGeometry();
+      const maxLines = 2400;
+      const linePositions = new Float32Array(maxLines * 6);
+      lineGeo.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
+      lineGeo.setDrawRange(0, 0);
+      const lineSegs = new THREE.LineSegments(lineGeo, lineMat);
+      scene.add(lineSegs);
+
+      /* ---- Mouse parallax ---- */
+      let mx = 0, my = 0;
+      document.addEventListener('mousemove', e => {
+        mx = (e.clientX / window.innerWidth  - 0.5) * 2;
+        my = (e.clientY / window.innerHeight - 0.5) * 2;
+      });
+
+      /* ---- Animate ---- */
+      let frame = 0;
+      function animate() {
+        requestAnimationFrame(animate);
+        frame++;
+
+        const pos = geo.attributes.position.array;
+        for (let i = 0; i < COUNT; i++) {
+          pos[i * 3]     += velocities[i * 3];
+          pos[i * 3 + 1] += velocities[i * 3 + 1];
+          pos[i * 3 + 2] += velocities[i * 3 + 2];
+          if (pos[i * 3]     >  140) pos[i * 3]     = -140;
+          if (pos[i * 3]     < -140) pos[i * 3]     =  140;
+          if (pos[i * 3 + 1] >  80)  pos[i * 3 + 1] = -80;
+          if (pos[i * 3 + 1] < -80)  pos[i * 3 + 1] =  80;
+          if (pos[i * 3 + 2] >  60)  pos[i * 3 + 2] = -60;
+          if (pos[i * 3 + 2] < -60)  pos[i * 3 + 2] =  60;
+        }
+        geo.attributes.position.needsUpdate = true;
+
+        /* rebuild lines every 3 frames for performance */
+        if (frame % 3 === 0) {
+          let lineIdx = 0;
+          const lp = linePositions;
+          const THRESH = 30;
+          outer: for (let i = 0; i < COUNT && lineIdx < maxLines; i++) {
+            for (let j = i + 1; j < COUNT && lineIdx < maxLines; j++) {
+              const dx = pos[i*3]   - pos[j*3];
+              const dy = pos[i*3+1] - pos[j*3+1];
+              const dz = pos[i*3+2] - pos[j*3+2];
+              if (dx*dx + dy*dy + dz*dz < THRESH*THRESH) {
+                lp[lineIdx*6]   = pos[i*3];   lp[lineIdx*6+1] = pos[i*3+1]; lp[lineIdx*6+2] = pos[i*3+2];
+                lp[lineIdx*6+3] = pos[j*3];   lp[lineIdx*6+4] = pos[j*3+1]; lp[lineIdx*6+5] = pos[j*3+2];
+                lineIdx++;
+              }
+            }
+          }
+          lineGeo.attributes.position.needsUpdate = true;
+          lineGeo.setDrawRange(0, lineIdx * 2);
+        }
+
+        /* gentle camera drift + mouse parallax */
+        const t = frame * 0.0004;
+        camera.position.x += (mx * 8 - camera.position.x) * 0.02;
+        camera.position.y += (-my * 5 - camera.position.y) * 0.02;
+        points.rotation.y = t * 0.3;
+        points.rotation.x = Math.sin(t) * 0.08;
+
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      /* ---- Resize ---- */
+      window.addEventListener('resize', () => {
+        renderer.setSize(W(), H());
+        camera.aspect = W() / H();
+        camera.updateProjectionMatrix();
+      });
+    })();
+  </script>
+  <!-- Three.js Interactive Cards Logic -->
+  <script>
+  (function () {
+    const cards = document.querySelectorAll('.threejs-card');
+    if (!window.THREE || !cards.length) return;
+
+    cards.forEach(card => {
+      const canvas = card.querySelector('.threejs-card-canvas');
+      const shape  = card.dataset.shape;
+      const hexStr = card.dataset.color;
+      const color  = new THREE.Color(hexStr);
+
+      /* ---- renderer ---- */
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setClearColor(0x000000, 0);
+
+      const W = () => canvas.clientWidth;
+      const H = () => canvas.clientHeight;
+      renderer.setSize(W(), H(), false);
+
+      const scene  = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, W() / H(), 0.1, 100);
+      camera.position.z = 4.5;
+
+      /* ---- geometry ---- */
+      let geo;
+      if (shape === 'icosahedron') geo = new THREE.IcosahedronGeometry(1.35, 1);
+      else if (shape === 'torusknot') geo = new THREE.TorusKnotGeometry(0.85, 0.28, 120, 18);
+      else geo = new THREE.SphereGeometry(1.25, 32, 32);
+
+      /* ---- materials: solid + wireframe overlay ---- */
+      const solidMat = new THREE.MeshStandardMaterial({
+        color,
+        metalness: 0.35,
+        roughness: 0.45,
+        transparent: true,
+        opacity: 0.88,
+      });
+      const wireMat = new THREE.MeshBasicMaterial({
+        color: new THREE.Color(hexStr).lerp(new THREE.Color(0xffffff), 0.45),
+        wireframe: true,
+        transparent: true,
+        opacity: 0.18,
+      });
+
+      const solid = new THREE.Mesh(geo, solidMat);
+      const wire  = new THREE.Mesh(geo, wireMat);
+      scene.add(solid);
+      scene.add(wire);
+
+      /* ---- lighting ---- */
+      const ambient = new THREE.AmbientLight(0xffffff, 0.35);
+      scene.add(ambient);
+      const pointA = new THREE.PointLight(0xffffff, 1.1, 20);
+      pointA.position.set(4, 4, 4);
+      scene.add(pointA);
+      const pointB = new THREE.PointLight(hexStr, 0.9, 15);
+      pointB.position.set(-3, -2, 2);
+      scene.add(pointB);
+
+      /* ---- animate ---- */
+      const speed = shape === 'torusknot' ? 0.006 : 0.005;
+
+      function animate() {
+        requestAnimationFrame(animate);
+
+        solid.rotation.y += speed;
+        wire.rotation.y  += speed;
+        solid.rotation.x += speed * 0.45;
+        wire.rotation.x  += speed * 0.45;
+
+        /* resize guard */
+        if (canvas.clientWidth !== renderer.domElement.width ||
+            canvas.clientHeight !== renderer.domElement.height) {
+          renderer.setSize(W(), H(), false);
+          camera.aspect = W() / H();
+          camera.updateProjectionMatrix();
+        }
+
+        renderer.render(scene, camera);
+      }
+      animate();
+    });
+  })();
+  </script>
+  <script src="chatbot.js"></script>
+
+  <!-- Cookie Consent Banner -->
+  <div id="cookieBanner" class="cookie-banner" role="dialog" aria-label="Cookie consent notice" style="transform:translateY(110%)">
+    <div class="cookie-inner">
+      <p class="cookie-text">
+        <strong>🍪 This site uses cookies.</strong>
+        We use <strong>Google Analytics</strong> (cookie name: <em>_ga</em>) to collect anonymised data about how visitors use our site — such as pages visited and time spent. This does not identify you personally.
+        <a href="privacy.html" class="cookie-link">Privacy Policy</a>
+      </p>
+      <button class="cookie-close" id="cookieClose" aria-label="Dismiss cookie notice">×</button>
+    </div>
+  </div>
+  <script>
+    (function(){
+      var b=document.getElementById('cookieBanner');
+      if(!b)return;
+      if(localStorage.getItem('ck_ok'))b.classList.add('hidden');
+      document.getElementById('cookieClose').addEventListener('click',function(){
+        localStorage.setItem('ck_ok','1');
+        b.classList.add('hidden');
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# Netlify _redirects file
+# Serves the custom 404 page for any URL that isn't found
+
+/*    /404.html   404

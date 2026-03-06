@@ -1,0 +1,24 @@
+# robots.txt for yhile.com
+# Last updated: March 2026
+
+User-agent: *
+Disallow: /admin/
+Disallow: /private/
+Disallow: /temp/
+Disallow: /cgi-bin/
+Disallow: /drafts/
+Disallow: /blog_editor.html
+Allow: /
+
+# Block file downloads from being indexed
+Disallow: /*.zip$
+Disallow: /*.exe$
+Disallow: /*.bat$
+Disallow: /*.py$
+Disallow: /*.sh$
+
+# Crawl-delay for bots that respect it
+Crawl-delay: 1
+
+# Sitemap location
+Sitemap: https://yhile.com/sitemap.xml
